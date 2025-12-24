@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - İttihat Vakti</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        /* MENÜ GENEL TASARIMI */
+        .navbar-custom {
+            background-color: #2b2b2b !important;
+            border-bottom: 3px solid #b8860b;
+        }
+
+        /* Normal Linkler (Pasif Durum) */
+        .nav-link {
+            font-family: 'Cinzel', serif;
+            color: #dcdcdc !important; /* Açık gri */
+            font-size: 1.1em;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+            .nav-link:hover {
+                color: #b8860b !important; /* Hover olunca Altın */
+            }
+
+        /* AKTİF LİNK RENGİ (Hangi sayfadaysak o parlar) */
+        .navbar-nav .nav-link.active {
+            color: #ffd700 !important; /* PARLAK ALTIN SARISI */
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); /* Parlama Efekti */
+            border-bottom: 2px solid #ffd700; /* Altına Çizgi */
+        }
+
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #800000 !important; /* Logo Kırmızı */
+        }
+
+        /* --- ARKA PLAN TASARIMI (Damask Desen) --- */
+        body {
+            /* 1. Zemin Rengi (Resim yüklenmezse bu görünür) */
+            background-color: #0a2918;
+            /* 2. Arka Plan Resmi ve Gölge Efekti */
+            background-image:
+            /* Üst Katman: Kenarları karartan gölge (Vignette) - Derinlik katar */
+            radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%),
+            /* Alt Katman: Senin yüklediğin desen resmi */
+            url('/img/pattern.jpeg');
+            /* 3. Resmin Ayarları */
+            background-repeat: repeat; /* Desen döşensin */
+            background-size: 400px auto; /* Desen boyutu (Büyültüp küçültebilirsin) */
+            background-attachment: fixed; /* Sayfa kaysa da desen sabit kalsın */
+            background-position: center top;
+            color: white;
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-custom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-star-and-crescent"></i> İTTİHAT VAKTİ
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon" style="background-color: #b8860b;"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Action"].ToString() == "Index" ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Index">ANA CETVEL</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["Action"].ToString() == "Nasihat" ? "active" : "")"
+                               asp-area="" asp-controller="Home" asp-action="Nasihat">GÜNÜN AYET VE HADİSİ</a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

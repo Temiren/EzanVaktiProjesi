@@ -1,0 +1,191 @@
+﻿@{
+    ViewData["Title"] = "Vakit Cetveli";
+}
+
+<style>
+    /* ANA KART */
+    .ittihad-card {
+        background-color: #f4e4bc;
+        border: 8px solid #800000;
+        border-radius: 0;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+        max-width: 600px;
+        margin: 50px auto;
+        position: relative;
+        color: #1a1a1a;
+    }
+
+        /* ÇERÇEVE SÜSÜ */
+        .ittihad-card::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 2px solid #b8860b;
+            pointer-events: none;
+        }
+
+    /* BAŞLIK */
+    .header-section {
+        background-color: #800000;
+        color: #f4e4bc;
+        text-align: center;
+        padding: 30px 10px;
+        border-bottom: 4px solid #b8860b;
+    }
+
+    .main-title {
+        font-family: 'Cinzel', serif;
+        font-size: 2.2em;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin: 0;
+        text-shadow: 2px 2px 4px #000;
+    }
+
+    .sub-info {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        margin-top: 10px;
+        opacity: 0.9;
+        font-size: 1.1em;
+    }
+
+    /* SEÇİM KUTUSU */
+    .search-box-wrapper {
+        text-align: center;
+        padding: 20px;
+        background-color: #e8dcb5;
+        border-bottom: 1px solid #cbb88a;
+    }
+
+    .osmanli-select {
+        background-color: #f4e4bc;
+        border: 2px solid #800000;
+        color: #800000;
+        padding: 10px;
+        font-family: 'Cinzel', serif;
+        font-weight: bold;
+        width: 70%;
+        text-align: center;
+        cursor: pointer;
+        outline: none;
+        font-size: 1.1em;
+    }
+
+    /* TABLO TASARIMI */
+    .vakit-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 18px 40px;
+        border-bottom: 1px solid #d4c5a3;
+        font-size: 1.3em;
+        align-items: center;
+    }
+
+        .vakit-row:last-child {
+            border-bottom: none;
+        }
+
+    .vakit-name {
+        font-family: 'Cinzel', serif;
+        font-weight: 700;
+        color: #2b2b2b;
+        text-transform: uppercase;
+    }
+
+    .vakit-time {
+        font-family: 'Courier New', monospace;
+        font-weight: 900;
+        color: #800000;
+        background: transparent;
+        border-bottom: 2px solid #800000;
+    }
+
+    .watermark {
+        position: absolute;
+        top: 55%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 15rem;
+        color: rgba(128, 0, 0, 0.05);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    /* FOOTER */
+    .footer-motto {
+        text-align: center;
+        padding: 25px;
+        background-color: #2b2b2b;
+        color: #dcdcdc;
+        border-top: 4px solid #b8860b;
+    }
+
+    .footer-stamp {
+        font-family: 'Cinzel', serif;
+        font-size: 1.4em;
+        color: #b8860b;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        font-weight: bold;
+        line-height: 1.4;
+    }
+
+    .footer-sub {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-size: 1.2em;
+        color: #e0e0e0;
+    }
+
+</style>
+
+<div class="container">
+    <div class="ittihad-card">
+
+        <div class="watermark"><i class="fas fa-star-and-crescent"></i></div>
+
+        <div class="header-section">
+            <h1 class="main-title">
+                <i class="fas fa-star-and-crescent" style="font-size: 0.7em; vertical-align: middle;"></i>
+                @ViewBag.BaslikSehir
+            </h1>
+            <div class="sub-info">
+                @ViewBag.MiladiTarih &nbsp;|&nbsp; <span style="color:#ffd700;">@ViewBag.HicriTarih</span>
+            </div>
+        </div>
+
+        <div class="search-box-wrapper">
+            <form method="post" action="/Home/Index">
+                <label style="font-family:'Cinzel', serif; color:#800000; margin-right:10px; font-weight:bold;">VİLAYET SEÇİNİZ:</label>
+
+                <select name="sehir"
+                        class="osmanli-select"
+                        asp-items="ViewBag.HazirSehirListesi"
+                        onchange="this.form.submit()">
+                </select>
+
+                <noscript><button type="submit">ARZ ET</button></noscript>
+            </form>
+        </div>
+
+        <div style="position: relative; z-index: 1;">
+            <div class="vakit-row"> <span class="vakit-name">İmsak</span> <span class="vakit-time">@ViewBag.Imsak</span> </div>
+            <div class="vakit-row"> <span class="vakit-name">Güneş</span> <span class="vakit-time">@ViewBag.Gunes</span> </div>
+            <div class="vakit-row"> <span class="vakit-name">Öğle</span> <span class="vakit-time">@ViewBag.Ogle</span> </div>
+            <div class="vakit-row"> <span class="vakit-name">İkindi</span> <span class="vakit-time">@ViewBag.Ikindi</span> </div>
+            <div class="vakit-row"> <span class="vakit-name">Akşam</span> <span class="vakit-time">@ViewBag.Aksam</span> </div>
+            <div class="vakit-row"> <span class="vakit-name">Yatsı</span> <span class="vakit-time">@ViewBag.Yatsi</span> </div>
+        </div>
+
+        <div class="footer-motto">
+            <div class="footer-stamp">CEMİYET-İ İTTİHAT VE TERAKKİ<br>ZABİTAN VE NEFERAN İÇİN VAKİT CETVELİDİR</div>
+            <div class="footer-sub">"Muzafferiyet; süngüde ve secdededir."</div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,161 @@
+﻿@{
+    ViewData["Title"] = "İrşad ve Hürriyet";
+}
+
+<style>
+    /* --- PANO (ÇERÇEVE) --- */
+    /* Sadece ekran kadar yer kaplar. Yanlara taşma yapmaz. */
+    .slider-box {
+        position: relative;
+        width: 100%;
+        height: 80vh;
+        overflow: hidden; /* Dışarı taşan her şeyi gizle */
+        border: 6px solid #800000;
+        box-shadow: 0 0 30px rgba(0,0,0,0.9);
+        background-color: #000; /* Güvenlik için zemin siyah */
+    }
+
+    /* Altın Çerçeve Süsü */
+    .slider-box::after {
+        content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px;
+        border: 2px solid #b8860b; pointer-events: none; z-index: 99;
+    }
+
+    /* --- RESİMLERİN GENEL YAPISI --- */
+    .slider-box ul {
+        margin: 0; padding: 0; list-style: none;
+        width: 100%; height: 100%;
+        position: relative; 
+    }
+
+    .slider-box li {
+        position: absolute; /* HEPSİ ÜST ÜSTE DİZİLİ */
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+        
+        /* BAŞLANGIÇ: Hepsi sağda (perde arkasında) beklesin */
+        left: 100%; 
+    }
+
+    /* -----------------------------------------------------------
+       MATEMATİKSEL KUSURSUZLUK (SOL - 6 RESİM)
+       Toplam Döngü: 12 Saniye (6 resim x 2sn)
+       Mantık: Biri çıkarken diğeri mutlaka giriyor olacak.
+    ----------------------------------------------------------- */
+    .left-anim li {
+        animation: cycle6 12s linear infinite;
+    }
+
+    /* GECİKMELER: Her resim 2 saniye arayla kuyruğa girer */
+    .left-anim li:nth-child(1) { background-image: url('/img/1.jpeg'); animation-delay: 0s; }
+    .left-anim li:nth-child(2) { background-image: url('/img/2.jpeg'); animation-delay: 2s; }
+    .left-anim li:nth-child(3) { background-image: url('/img/3.jpeg'); animation-delay: 4s; }
+    .left-anim li:nth-child(4) { background-image: url('/img/4.jpeg'); animation-delay: 6s; }
+    .left-anim li:nth-child(5) { background-image: url('/img/5.jpeg'); animation-delay: 8s; }
+    .left-anim li:nth-child(6) { background-image: url('/img/6.jpeg'); animation-delay: 10s; }
+
+    /* 6 RESİMLİK ANİMASYON MATEMATİĞİ */
+    /* %8.33 = 1 saniye (Geçiş süresi) */
+    /* %16.66 = 2 saniye (Ekranda kalma süresi) */
+    @@keyframes cycle6 {
+        0%     { left: 100%; }   /* Sağda Bekle */
+        4.16%  { left: 0%; }     /* HIZLICA GİR (0.5sn sürer) */
+        16.66% { left: 0%; }     /* EKRANDA KAL (1.5sn bekle) */
+        20.83% { left: -100%; }  /* HIZLICA ÇIK (Sola git) */
+        100%   { left: -100%; }  /* Solda bekle (Sıra gelene kadar) */
+    }
+
+
+    /* -----------------------------------------------------------
+       MATEMATİKSEL KUSURSUZLUK (SAĞ - 7 RESİM)
+       Toplam Döngü: 14 Saniye (7 resim x 2sn)
+    ----------------------------------------------------------- */
+    .right-anim li {
+        animation: cycle7 14s linear infinite;
+    }
+
+    /* GECİKMELER */
+    .right-anim li:nth-child(1) { background-image: url('/img/7.jpeg'); animation-delay: 0s; }
+    .right-anim li:nth-child(2) { background-image: url('/img/8.jpeg'); animation-delay: 2s; }
+    .right-anim li:nth-child(3) { background-image: url('/img/9.jpeg'); animation-delay: 4s; }
+    .right-anim li:nth-child(4) { background-image: url('/img/10.jpeg'); animation-delay: 6s; }
+    .right-anim li:nth-child(5) { background-image: url('/img/11.jpeg'); animation-delay: 8s; }
+    .right-anim li:nth-child(6) { background-image: url('/img/12.jpeg'); animation-delay: 10s; }
+    .right-anim li:nth-child(7) { background-image: url('/img/13.jpeg'); animation-delay: 12s; }
+
+    /* 7 RESİMLİK ANİMASYON MATEMATİĞİ */
+    @@keyframes cycle7 {
+        0%     { left: 100%; }   
+        3.57%  { left: 0%; }     /* HIZLICA GİR */
+        14.28% { left: 0%; }     /* EKRANDA KAL */
+        17.85% { left: -100%; }  /* HIZLICA ÇIK */
+        100%   { left: -100%; }  
+    }
+
+
+    /* --- KART TASARIMI --- */
+    .nasihat-card {
+        background-color: rgba(244, 228, 188, 0.95); 
+        border: 4px solid #800000;
+        border-radius: 0;
+        padding: 30px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,1);
+        position: relative;
+    }
+    .nasihat-card::after {
+        content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px;
+        border: 2px solid #b8860b; pointer-events: none;
+    }
+    .nasihat-title { font-family: 'Cinzel', serif; color: #800000; border-bottom: 3px solid #b8860b; display: inline-block; margin-bottom: 20px; font-weight: bold; font-size: 1.8em; }
+    .nasihat-text { font-family: 'Playfair Display', serif; font-size: 1.5em; font-style: italic; color: #222; line-height: 1.6; }
+    .source { margin-top: 15px; color: #555; font-weight: bold; font-family: 'Cinzel', serif; }
+
+</style>
+
+
+<div class="container-fluid" style="margin-top: 50px; padding-left: 30px; padding-right: 30px;">
+    
+    <div class="row align-items-center">
+
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="slider-box">
+                <ul class="left-anim">
+                    <li></li><li></li><li></li><li></li><li></li><li></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="nasihat-card">
+                <h2 class="nasihat-title"><i class="fas fa-quran"></i> GÜNÜN AYETİ</h2>
+                <p class="nasihat-text">
+                    "Gevşeklik göstermeyin, üzüntüye kapılmayın. Eğer inanmışsanız, üstün gelecek olan sizsiniz."
+                </p>
+                <div class="source">- Âl-i İmrân Suresi, 139. Ayet</div>
+            </div>
+
+            <div class="nasihat-card">
+                <h2 class="nasihat-title"><i class="fas fa-scroll"></i> GÜNÜN HADİSİ</h2>
+                <p class="nasihat-text">
+                    "Vatan sevgisi imandandır."
+                </p>
+                <div class="source">- Mevzu Hadis (Halk Arasında Meşhur)</div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="slider-box">
+                <ul class="right-anim">
+                    <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+</div>
